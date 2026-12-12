@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d0vxiv0n2xjbs"]
+
+[ext_resource type="Script" uid="uid://cafpp85runuiv" path="res://scripts/scientist.gd" id="1_bcf38"]
+[ext_resource type="Texture2D" uid="uid://vnyjeorhu4e5" path="res://assets/characters/scientist_idle.png" id="1_j3qc6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nnp56"]
+radius = 6.0
+height = 18.0
+
+[node name="scientist" type="CharacterBody2D" unique_id=1747009080]
+motion_mode = 1
+script = ExtResource("1_bcf38")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=819178207]
+texture = ExtResource("1_j3qc6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=345515609]
+position = Vector2(0, 8)
+shape = SubResource("CapsuleShape2D_nnp56")

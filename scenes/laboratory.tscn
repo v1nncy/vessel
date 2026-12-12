@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://cm1nkavytmxvm"]
+
+[ext_resource type="PackedScene" uid="uid://cna3ycwdwr4rr" path="res://scenes/parasite.tscn" id="1_fknr6"]
+[ext_resource type="PackedScene" uid="uid://d0vxiv0n2xjbs" path="res://scenes/scientist.tscn" id="2_stu8i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nnp56"]
+size = Vector2(160, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fknr6"]
+size = Vector2(24, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stu8i"]
+size = Vector2(640, 24)
+
+[node name="laboratory" type="Node2D" unique_id=1234436448]
+
+[node name="floor" type="ColorRect" parent="." unique_id=249128894]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.204, 0.2262, 0.24, 0.99215686)
+
+[node name="parasite" parent="." unique_id=1621289228 instance=ExtResource("1_fknr6")]
+position = Vector2(320, 180)
+
+[node name="scientist" parent="." unique_id=1747009080 instance=ExtResource("2_stu8i")]
+position = Vector2(450, 180)
+
+[node name="testobstacle" type="StaticBody2D" parent="." unique_id=48336918]
+position = Vector2(320, 100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="testobstacle" unique_id=1830501737]
+shape = SubResource("RectangleShape2D_nnp56")
+
+[node name="visual" type="Polygon2D" parent="testobstacle" unique_id=511852631]
+polygon = PackedVector2Array(-80, -12, 80, -12, 80, 12, -80, 12)
+
+[node name="leftwall" type="StaticBody2D" parent="." unique_id=589143938]
+position = Vector2(12, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="leftwall" unique_id=519456897]
+shape = SubResource("RectangleShape2D_fknr6")
+
+[node name="visual" type="Polygon2D" parent="leftwall" unique_id=1968794870]
+polygon = PackedVector2Array(-12, -180, 12, -180, 12, 180, -12, 180)
+
+[node name="rightwall" type="StaticBody2D" parent="." unique_id=1956944591]
+position = Vector2(628, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="rightwall" unique_id=1395050980]
+shape = SubResource("RectangleShape2D_fknr6")
+
+[node name="visual" type="Polygon2D" parent="rightwall" unique_id=415375169]
+polygon = PackedVector2Array(-12, -180, 12, -180, 12, 180, -12, 180)
+
+[node name="topwall" type="StaticBody2D" parent="." unique_id=503247270]
+position = Vector2(320, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="topwall" unique_id=1313414192]
+shape = SubResource("RectangleShape2D_stu8i")
+
+[node name="visual" type="Polygon2D" parent="topwall" unique_id=846316012]
+polygon = PackedVector2Array(-320, -12, 320, -12, 320, 12, -320, 12)
+
+[node name="bottomwall" type="StaticBody2D" parent="." unique_id=381283663]
+position = Vector2(320, 348)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bottomwall" unique_id=1710984102]
+shape = SubResource("RectangleShape2D_stu8i")
+
+[node name="visual" type="Polygon2D" parent="bottomwall" unique_id=499247224]
+polygon = PackedVector2Array(-320, -12, 320, -12, 320, 12, -320, 12)

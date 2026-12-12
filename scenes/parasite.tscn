@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cna3ycwdwr4rr"]
+
+[ext_resource type="Script" uid="uid://lua0r1j1ltvj" path="res://scripts/parasite.gd" id="1_lyiuk"]
+[ext_resource type="Texture2D" uid="uid://dkpedipyoolvd" path="res://assets/characters/parasite_idle.png" id="1_swa0l"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nnp56"]
+
+[node name="parasite" type="CharacterBody2D" unique_id=1621289228]
+motion_mode = 1
+script = ExtResource("1_lyiuk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1166290820]
+texture = ExtResource("1_swa0l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1396822207]
+shape = SubResource("CircleShape2D_nnp56")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=116929295]
+zoom = Vector2(2, 2)
+limit_left = 0
+limit_top = 0
+limit_right = 640
+limit_bottom = 360
