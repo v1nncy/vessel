@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="VESSEL"
-run/main_scene="uid://cm1nkavytmxvm"
+run/main_scene="uid://cra4cy8luoeoh"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
